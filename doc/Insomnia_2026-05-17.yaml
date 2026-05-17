@@ -1,0 +1,771 @@
+type: collection.insomnia.rest/5.0
+name: chat room
+meta:
+  id: wrk_e6379e7ba96e408fbe8146ac1afb4d84
+  created: 1778500936504
+  modified: 1778500936504
+  description: ""
+collection:
+  - name: users
+    meta:
+      id: fld_67c14bebb69a406fb55a9ee527eed22c
+      created: 1778500944084
+      modified: 1778500944084
+      sortKey: -1778500944084
+      description: ""
+    children:
+      - url: http://localhost:3000/users
+        name: findAll
+        meta:
+          id: req_a530470f53c9485aa7812066b9350b47
+          created: 1778500946424
+          modified: 1778974981063
+          isPrivate: false
+          description: ""
+          sortKey: -1778500946424
+        method: GET
+        parameters:
+          - id: pair_0f4e679a3f3d428fb51d96eacf7a84fc
+            name: limit
+            value: "15"
+            description: ""
+            disabled: false
+          - id: pair_6c0a91e586ac41508b826a33d00f07da
+            name: offset
+            value: "0"
+            description: ""
+            disabled: false
+          - id: pair_0f4c2a33135c47e7a99ee39334d4d5f0
+            name: username
+            value: amir
+            description: ""
+            disabled: true
+          - id: pair_50fa92720b2e44a1b133d40f8db277be
+            name: role
+            value: "1"
+            description: ""
+            disabled: true
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjowLCJpYXQiOjE3Nzg5NzQ5NzMsImV4cCI6MTc3ODk3ODU3M30.3nLSpQGkONcxyrEtl1aI6Mx2hIhf4JkyIAoAJG5iTCQ
+          disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/users
+        name: create
+        meta:
+          id: req_efb596ac02a743cb8df7128a73a9a513
+          created: 1778500990456
+          modified: 1778974710806
+          isPrivate: false
+          description: ""
+          sortKey: -1777782279553.5
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username":"amir",
+              "name":"amir",
+              "password":"12345678"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/users/0da01ef5-96d6-4780-a018-b3a0b879b199
+        name: find one
+        meta:
+          id: req_40f4214e53734c3ab3e972a813e5e7dc
+          created: 1778501128085
+          modified: 1778501182034
+          isPrivate: false
+          description: ""
+          sortKey: -1778501128085
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/users/0da01ef5-96d6-4780-a018-b3a0b879b199
+        name: update
+        meta:
+          id: req_d10ebd6efb8e4e7ca6d6c0a378e6a665
+          created: 1778501139681
+          modified: 1778501307724
+          isPrivate: false
+          description: ""
+          sortKey: -1778501139681
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "password":"1111"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/users/c207cd38-9fce-42ae-9df2-712bad0aa742
+        name: delete
+        meta:
+          id: req_78b1434b820f4d88a81c476b32392104
+          created: 1778974871245
+          modified: 1778975029783
+          isPrivate: false
+          description: ""
+          sortKey: -1778974871245
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjowLCJpYXQiOjE3Nzg5NzQ5NzMsImV4cCI6MTc3ODk3ODU3M30.3nLSpQGkONcxyrEtl1aI6Mx2hIhf4JkyIAoAJG5iTCQ
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: auth
+    meta:
+      id: fld_ee6a22a3b73a4d89b09ed807b105a5a6
+      created: 1778501965282
+      modified: 1778501965282
+      sortKey: -1778501965282
+      description: ""
+    children:
+      - url: http://localhost:3000/auth/login
+        name: login
+        meta:
+          id: req_9cda3a7b10094bda88311ccdf292bde9
+          created: 1778501966865
+          modified: 1779031259982
+          isPrivate: false
+          description: ""
+          sortKey: -1778501966865
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username":"amir",
+              "password":"12345678"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/auth/register
+        name: register
+        meta:
+          id: req_2991a6fdb2bb4fc6a19f7970af9e1fcd
+          created: 1778501971797
+          modified: 1779030116632
+          isPrivate: false
+          description: ""
+          sortKey: -1778501971797
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username":"hassan",
+              "name":"hassan",
+              "password":"12345678"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/auth/profile
+        name: get profile
+        meta:
+          id: req_db77e65dcc7943c387982b88fa788759
+          created: 1778503253778
+          modified: 1778975066465
+          isPrivate: false
+          description: ""
+          sortKey: -1778503253778
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OGM0N2ViMy04ZDNiLTQ5ZDItYmE1ZC1kNjhiYmI4OTYzMGYiLCJ1c2VybmFtZSI6ImFobWFkIiwicm9sZSI6MCwiaWF0IjoxNzc4OTc1MDU3LCJleHAiOjE3Nzg5Nzg2NTd9.UcQfVP3NatpDvvZzTD8X_Gqd023eIdWcli0bja2FsW0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: room
+    meta:
+      id: fld_ad7c90a712fc43e18b4be8db22920642
+      created: 1778518226760
+      modified: 1778532464800
+      sortKey: -1778518226760
+      description: ""
+    children:
+      - url: http://localhost:3000/room
+        name: create
+        meta:
+          id: req_78eda357237f4cab840a6c1f8fbc5c81
+          created: 1778518228923
+          modified: 1779030954558
+          isPrivate: false
+          description: ""
+          sortKey: -1778518228923
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "name": "ورودی های 403 کامپیوتر دانشگاه تبریز",
+              "type": "channel",
+              "slug":"slug1",
+              "description":"description",
+              "avatar":"avatar",
+              "members": [
+                {
+                  "userId": "98c47eb3-8d3b-49d2-ba5d-d68bbb89630f"
+                },
+                {
+                  "userId": "d9614def-468b-4816-90f6-e2ed4b75c4d5"
+                }
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzAwMzcsImV4cCI6MTc3OTAzMzYzN30.1NHu-nVeo8jhnTPei9zeUJcXLvLfVYt9LRssni2ro7A
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/room/707766c5-632d-4b00-a945-3ab2535ec23e
+        name: find one
+        meta:
+          id: req_7d5dfd306f0e4625a2e8706801afdad7
+          created: 1778518469676
+          modified: 1779031030043
+          isPrivate: false
+          description: ""
+          sortKey: -1778518469676
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzAwMzcsImV4cCI6MTc3OTAzMzYzN30.1NHu-nVeo8jhnTPei9zeUJcXLvLfVYt9LRssni2ro7A
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/room/7a0710e8-86c2-4d45-8932-194650143d03
+        name: update
+        meta:
+          id: req_4981099ea330417bb28517e95468e74e
+          created: 1778519108434
+          modified: 1779031299895
+          isPrivate: false
+          description: ""
+          sortKey: -1778519108434
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "name": "انجمن علمی کامپیوتر تبریز - ورودی ۴۰۳",
+              "description": "گروه رسمی دانشجویان نوورود",
+              "avatar": "https://api.site.com/uploads/room-icon.png"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzEyNjEsImV4cCI6MTc3OTAzNDg2MX0.pWZYvW0kc5fL9V4F6lLwidz1XbuB92S-yKOMEaLVcoQ
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/room/b2a8498e-1a21-43f5-a676-1ff2b912a6e8
+        name: delete
+        meta:
+          id: req_4e00fcbcf1e64bf699919b4e3d6fcf63
+          created: 1778519228641
+          modified: 1779032193121
+          isPrivate: false
+          description: ""
+          sortKey: -1778519228641
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzEyNjEsImV4cCI6MTc3OTAzNDg2MX0.pWZYvW0kc5fL9V4F6lLwidz1XbuB92S-yKOMEaLVcoQ
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/room/admin
+        name: admin find all
+        meta:
+          id: req_ebebab3910464df6a8071f1153c7f4b5
+          created: 1778520354554
+          modified: 1779031086930
+          isPrivate: false
+          description: ""
+          sortKey: -1778520354554
+        method: GET
+        parameters:
+          - id: pair_5820a5cafb53494086e74e4f41978572
+            name: limit
+            value: "15"
+            description: ""
+            disabled: false
+          - id: pair_60c0b350f5a245818858dc0028e83dce
+            name: offset
+            value: "0"
+            description: ""
+            disabled: false
+          - id: pair_34be1dbc79df40b7a4a733792d8c008d
+            name: name
+            value: کامپیوتر
+            description: ""
+            disabled: true
+          - id: pair_0bacabc8351f4b56a546f1019d059c46
+            name: type
+            value: private
+            description: ""
+            disabled: true
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzAwMzcsImV4cCI6MTc3OTAzMzYzN30.1NHu-nVeo8jhnTPei9zeUJcXLvLfVYt9LRssni2ro7A
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/room-users/user-room
+        name: find user room
+        meta:
+          id: req_b94ec11a82d54ccda08c60431e5775ec
+          created: 1778532468944
+          modified: 1779035049402
+          isPrivate: false
+          description: ""
+          sortKey: -1778532468944
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzUwNDQsImV4cCI6MTc3OTAzODY0NH0.dr86aUvW00afSw5QGu6_RviFoZaV9mCKvKTrA9hnUm8
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: room users
+    meta:
+      id: fld_597398bfbac1447482cb7c43c9609119
+      created: 1778528960239
+      modified: 1778528960239
+      sortKey: -1778528960239
+      description: ""
+    children:
+      - url: http://localhost:3000/room-users
+        name: add member
+        meta:
+          id: req_e8a0daac7528449d91c6395213bd83fa
+          created: 1778528962609
+          modified: 1779034289882
+          isPrivate: false
+          description: ""
+          sortKey: -1778528962609
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "roomId":"707766c5-632d-4b00-a945-3ab2535ec23e",
+              "users":[
+                {
+                  "userId":"98c47eb3-8d3b-49d2-ba5d-d68bbb89630f"
+                },
+                {
+                  "userId":"d9614def-468b-4816-90f6-e2ed4b75c4d5"
+                }
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzEyNjEsImV4cCI6MTc3OTAzNDg2MX0.pWZYvW0kc5fL9V4F6lLwidz1XbuB92S-yKOMEaLVcoQ
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/room-users/707766c5-632d-4b00-a945-3ab2535ec23e/98c47eb3-8d3b-49d2-ba5d-d68bbb89630f
+        name: "update user role "
+        meta:
+          id: req_a6b4d96723244f67a110bea3107514ad
+          created: 1778531352261
+          modified: 1779034818204
+          isPrivate: false
+          description: ""
+          sortKey: -1778531352261
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "role":"admin"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzEyNjEsImV4cCI6MTc3OTAzNDg2MX0.pWZYvW0kc5fL9V4F6lLwidz1XbuB92S-yKOMEaLVcoQ
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/room-users/707766c5-632d-4b00-a945-3ab2535ec23e/98c47eb3-8d3b-49d2-ba5d-d68bbb89630f
+        name: remove Member
+        meta:
+          id: req_1d7c8b534bbe481ea9421362cfe19bd3
+          created: 1778531389423
+          modified: 1779034412928
+          isPrivate: false
+          description: ""
+          sortKey: -1778531389423
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzEyNjEsImV4cCI6MTc3OTAzNDg2MX0.pWZYvW0kc5fL9V4F6lLwidz1XbuB92S-yKOMEaLVcoQ
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/room-users/707766c5-632d-4b00-a945-3ab2535ec23e/98c47eb3-8d3b-49d2-ba5d-d68bbb89630f
+        name: find room users
+        meta:
+          id: req_a765a5369c2b492285e7fba195b4b0f3
+          created: 1778531882533
+          modified: 1779034756307
+          isPrivate: false
+          description: ""
+          sortKey: -1778531882533
+        method: GET
+        parameters:
+          - id: pair_b362a878b6974c16a6d7112dfa1ef747
+            name: ""
+            value: ""
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzEyNjEsImV4cCI6MTc3OTAzNDg2MX0.pWZYvW0kc5fL9V4F6lLwidz1XbuB92S-yKOMEaLVcoQ
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: message
+    meta:
+      id: fld_28d7643bbbe548a5aec9c9353cf8f04c
+      created: 1778574690163
+      modified: 1779046609212
+      sortKey: -1778574690163
+      description: ""
+    children:
+      - url: http://localhost:3000/message
+        name: create
+        meta:
+          id: req_35190542f46946c4913500df971c6b5f
+          created: 1778574692363
+          modified: 1779036411510
+          isPrivate: false
+          description: ""
+          sortKey: -1778574692363
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "content":"سلام",
+              "roomId":"4aa7406a-cc98-48d6-839e-33eab5e6d7c7"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzUwNDQsImV4cCI6MTc3OTAzODY0NH0.dr86aUvW00afSw5QGu6_RviFoZaV9mCKvKTrA9hnUm8
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/message
+        name: find all
+        meta:
+          id: req_d5a4d62230d1472088fcf26ec01f967b
+          created: 1778576182118
+          modified: 1779036333043
+          isPrivate: false
+          description: ""
+          sortKey: -1778576182118
+        method: GET
+        parameters:
+          - id: pair_18ac641b377b4fdab48ed73c062df093
+            name: roomId
+            value: 7a0710e8-86c2-4d45-8932-194650143d03
+            description: ""
+            disabled: false
+          - id: pair_8255ccfab5b04168999b4aa00893ce48
+            name: limit
+            value: "50"
+            description: ""
+            disabled: false
+          - id: pair_e8cf72450bf249b68275519c816ba17a
+            name: offset
+            value: "0"
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzUwNDQsImV4cCI6MTc3OTAzODY0NH0.dr86aUvW00afSw5QGu6_RviFoZaV9mCKvKTrA9hnUm8
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/message/2a02a908-020b-48e3-b859-b142d3052233
+        name: find One
+        meta:
+          id: req_735c4f86aa3f414eb7d2a5aa3393c541
+          created: 1778577184384
+          modified: 1779036435495
+          isPrivate: false
+          description: ""
+          sortKey: -1778577184384
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzUwNDQsImV4cCI6MTc3OTAzODY0NH0.dr86aUvW00afSw5QGu6_RviFoZaV9mCKvKTrA9hnUm8
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/message/2a02a908-020b-48e3-b859-b142d3052233
+        name: update
+        meta:
+          id: req_3b028f846fbb420692b2136f9c956177
+          created: 1778577810514
+          modified: 1779036455228
+          isPrivate: false
+          description: ""
+          sortKey: -1778577810514
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "content":"خوبی؟"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzUwNDQsImV4cCI6MTc3OTAzODY0NH0.dr86aUvW00afSw5QGu6_RviFoZaV9mCKvKTrA9hnUm8
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/message/e1843014-a006-4a11-b28e-a46d02e8a0eb
+        name: delete
+        meta:
+          id: req_1f9b60fa62ab441fa7905fad0786b817
+          created: 1778577815663
+          modified: 1779036376266
+          isPrivate: false
+          description: ""
+          sortKey: -1778577815663
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MmQ2ZTU1OS1iMGJjLTRkZmQtYWIyMS03YjgyYTkzZjkxNGQiLCJ1c2VybmFtZSI6ImFtaXIiLCJyb2xlIjoxLCJpYXQiOjE3NzkwMzUwNDQsImV4cCI6MTc3OTAzODY0NH0.dr86aUvW00afSw5QGu6_RviFoZaV9mCKvKTrA9hnUm8
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_3ddb9606a681003d1fc045d8340bd96865b5dfe9
+    created: 1778500936515
+    modified: 1778500936515
+environments:
+  name: Base Environment
+  meta:
+    id: env_3ddb9606a681003d1fc045d8340bd96865b5dfe9
+    created: 1778500936513
+    modified: 1778500936513
+    isPrivate: false
