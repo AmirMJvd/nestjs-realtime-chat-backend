@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark Mode | ورود</title>
+    <style>
+        :root {
+            --bg: #0b0b0f;
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.15);
+            --red: #ff2b2b;
+            --red2: #ff4d4d;
+            --text: #f5f5f5;
+            --muted: #b6b6b6;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Vazirmatn", system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 20% 20%, #1a0f14, #0b0b0f);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 380px;
+            padding: 32px 28px;
+            border-radius: 22px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(18px) saturate(130%);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .glow {
+            position: absolute;
+            inset: -2px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(255, 43, 43, 0.5), transparent 45%);
+            filter: blur(20px);
+            z-index: -1;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.35);
+            color: var(--text);
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--red);
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--red), var(--red2));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 43, 43, 0.2);
+        }
+
+        .footer {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        a {
+            color: var(--red2);
+            text-decoration: none;
+        }
+
+        .msg {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #ffb3b3;
+        }
+
+        .success {
+            color: #8dffb3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="glow"></div>
+        <h1>ورود به Dark Mode</h1>
+        <div class="subtitle">با نام کاربری و رمز عبور وارد شوید</div>
+
+        <label>نام کاربری</label>
+        <input id="username" type="text" placeholder="مثلاً: amir" />
+
+        <label>رمز عبور</label>
+        <input id="password" type="password" placeholder="********" />
+
+        <button id="loginBtn" class="btn">ورود</button>
+
+        <div id="msg" class="msg"></div>
+
+        <div class="footer">
+            حساب کاربری ندارید؟ <a href="register.html">ثبت‌نام</a>
+        </div>
+    </div>
+
+    <script>
+        const loginBtn = document.getElementById("loginBtn");
+        const msg = document.getElementById("msg");
+
+        loginBtn.addEventListener("click", async () => {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            msg.textContent = "";
+            msg.className = "msg";
+
+            if (!username || !password) {
+                msg.textContent = "نام کاربری و رمز عبور را وارد کنید.";
+                return;
+            }
+
+            try {
+                const res = await fetch("http://localhost:3000/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data?.data?.access_token) {
+                    localStorage.setItem("access_token", data.data.access_token);
+                    msg.textContent = "ورود موفق بود ✅";
+                    msg.classList.add("success");
+
+                    setTimeout(() => {
+                        window.location.href = "main.html";
+                    }, 500);
+                } else {
+                    msg.textContent = data?.message || "ورود ناموفق بود.";
+                }
+            } catch (err) {
+                msg.textContent = "خطا در اتصال به سرور.";
+            }
+        });
+    </script>
+</body>
+
+</html>

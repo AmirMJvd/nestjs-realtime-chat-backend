@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark Mode | Messenger</title>
+    <style>
+        :root {
+            --bg: #0b0b0f;
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.12);
+            --red: #ff2b2b;
+            --red2: #ff4d4d;
+            --text: #f5f5f5;
+            --muted: #b6b6b6;
+            --my: #1a1013;
+            --other: #11161b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Vazirmatn", system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 20% 20%, #1a0f14, #0b0b0f);
+            color: var(--text);
+            height: 100vh;
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 16px;
+            padding: 16px;
+            height: 100vh;
+        }
+
+        .panel {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(16px) saturate(130%);
+            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow {
+            position: absolute;
+            inset: -2px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 43, 43, 0.4), transparent 50%);
+            filter: blur(20px);
+            z-index: -1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .add-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.35);
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 0;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text);
+        }
+
+        .chat-list {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow: auto;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .chat-item:hover {
+            border-color: var(--border);
+        }
+
+        .chat-item.active {
+            background: rgba(255, 43, 43, 0.12);
+            border-color: rgba(255, 43, 43, 0.3);
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff2b2b, #ff7b7b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .chat-meta {
+            flex: 1;
+        }
+
+        .chat-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .chat-last {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .chat-time {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Main chat */
+        .chat {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: padding-left .3s ease;
+        }
+
+        .chat-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 0;
+        }
+
+        .chat-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .chat-sub {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .chat-user {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .title-box {
+            cursor: pointer;
+        }
+
+        .title-box:hover .chat-title {
+            color: #fff;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: auto;
+        }
+
+        .msg {
+            max-width: 65%;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: var(--other);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .msg.me {
+            align-self: flex-start;
+            background: var(--my);
+        }
+
+        .msg.other {
+            align-self: flex-end;
+        }
+
+        .msg-time {
+            display: block;
+            margin-top: 6px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .composer {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .composer input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.35);
+            color: var(--text);
+            outline: none;
+            order: 2;
+        }
+
+        .send {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--red), var(--red2));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            order: 1;
+        }
+
+        .emoji-btn {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            cursor: pointer;
+            order: 3;
+        }
+
+        /* Info drawer - desktop */
+        .info-drawer {
+            position: absolute;
+            top: 16px;
+            bottom: 16px;
+            left: 16px;
+            width: 260px;
+            padding: 14px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(16px) saturate(130%);
+            border-radius: 16px;
+            transform: translateX(-120%);
+            transition: transform .3s ease;
+            z-index: 5;
+        }
+
+        .info-drawer.open {
+            transform: translateX(0);
+        }
+
+        .info-drawer h3 {
+            margin: 0 0 10px;
+        }
+
+        .info-box {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.25);
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .close-info {
+            margin-top: 6px;
+            width: 100%;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .chat.shrink {
+            padding-left: 280px;
+        }
+
+        /* Info Screen - mobile */
+        .info-screen {
+            display: none;
+            flex-direction: column;
+            padding: 16px;
+        }
+
+        .info-screen .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-screen .back-info {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 0;
+        }
+
+        .info-screen h3 {
+            margin: 0;
+        }
+
+        /* Emoji panel */
+        .emoji-panel {
+            position: absolute;
+            bottom: 70px;
+            left: 20px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+            display: none;
+            gap: 6px;
+            flex-wrap: wrap;
+            width: 220px;
+        }
+
+        .emoji-panel.open {
+            display: flex;
+        }
+
+        .emoji-panel span {
+            cursor: pointer;
+            font-size: 20px;
+            padding: 4px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 340px;
+            padding: 20px;
+            border-radius: 16px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(16px) saturate(130%);
+        }
+
+        .modal-content input {
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+        }
+
+        .modal-content button {
+            margin-top: 8px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, var(--red), var(--red2));
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Scrollbar */
+        .chat-list::-webkit-scrollbar,
+        .messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-list::-webkit-scrollbar-thumb,
+        .messages::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 6px;
+        }
+
+        /* =======================
+       Telegram-like Mobile
+       ======================= */
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                padding: 12px;
+                /* پس‌زمینه دیده بشه */
+            }
+
+            .app {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr;
+                height: auto;
+                padding: 0;
+                gap: 12px;
+            }
+
+            .sidebar,
+            .chat,
+            .info-screen {
+                min-height: calc(100vh - 24px);
+            }
+
+            /* حالت موبایل: فقط لیست نمایش */
+            .chat {
+                display: none;
+            }
+
+            .info-screen {
+                display: none;
+            }
+
+            /* وقتی چت باز شد */
+            .app.mobile-chat-open .sidebar {
+                display: none;
+            }
+
+            .app.mobile-chat-open .chat {
+                display: flex;
+            }
+
+            /* وقتی اطلاعات باز شد */
+            .app.mobile-info-open .sidebar {
+                display: none;
+            }
+
+            .app.mobile-info-open .chat {
+                display: none;
+            }
+
+            .app.mobile-info-open .info-screen {
+                display: flex;
+            }
+
+            /* دکمه بازگشت فقط موبایل */
+            .back-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .chat.shrink {
+                padding-left: 0;
+            }
+
+            .chat-header {
+                display: flex;
+            }
+
+            .back-btn {
+                order: 3;
+                /* بره آخرِ ردیف => سمت چپ */
+            }
+
+            .info-screen .header {
+                display: flex;
+            }
+
+            .info-screen .back-info {
+                order: 3;
+                /* دکمه بازگشت صفحه اطلاعات هم سمت چپ */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <div class="app" id="appRoot">
+
+        <!-- Sidebar -->
+        <div class="panel sidebar">
+            <div class="glow"></div>
+            <div class="topbar">
+                <div class="logo">Dark Mode Messenger</div>
+                <button class="add-btn" id="addBtn">+</button>
+            </div>
+            <div class="search">
+                <input type="text" placeholder="جستجو در پیام‌ها..." />
+            </div>
+
+            <div class="chat-list" id="chatList">
+                <div class="chat-item active" data-name="گروه برنامه‌نویسان" data-username="group_dev">
+                    <div class="avatar">GP</div>
+                    <div class="chat-meta">
+                        <div class="chat-name">گروه برنامه‌نویسان</div>
+                        <div class="chat-last">آخرین پیام: سلام ✌️</div>
+                    </div>
+                    <div class="chat-time">14:32</div>
+                </div>
+                <div class="chat-item" data-name="Amir (PV)" data-username="amir">
+                    <div class="avatar">A</div>
+                    <div class="chat-meta">
+                        <div class="chat-name">Amir (PV)</div>
+                        <div class="chat-last">فردا وقت داری؟</div>
+                    </div>
+                    <div class="chat-time">12:11</div>
+                </div>
+                <div class="chat-item" data-name="Team Dark" data-username="team_dark">
+                    <div class="avatar">TD</div>
+                    <div class="chat-meta">
+                        <div class="chat-name">Team Dark</div>
+                        <div class="chat-last">آپدیت جدید آماده شد</div>
+                    </div>
+                    <div class="chat-time">09:40</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat -->
+        <div class="panel chat" id="chatPanel">
+            <div class="glow"></div>
+            <div class="chat-header" id="chatHeader">
+                <!-- دکمه بازگشت سمت راست -->
+                <button class="back-btn" id="backBtn">→</button>
+                <div class="avatar">GP</div>
+                <div id="chatTitleBox" class="title-box">
+                    <div class="chat-title" id="chatTitle">گروه برنامه‌نویسان</div>
+                    <div class="chat-sub">42 عضو · آنلاین 8 نفر</div>
+                    <div class="chat-user">نام کاربری: <span id="chatUsername">group_dev</span></div>
+                </div>
+            </div>
+
+            <div class="messages" id="messages">
+                <div class="msg other">
+                    سلام بچه‌ها، جلسه ساعت ۶.
+                    <span class="msg-time">14:30</span>
+                </div>
+                <div class="msg me">
+                    اوکی 👌 من هماهنگم.
+                    <span class="msg-time">14:31</span>
+                </div>
+                <div class="msg other">
+                    کسی مستندات رو آپدیت کرده؟
+                    <span class="msg-time">14:32</span>
+                </div>
+            </div>
+
+            <div class="composer">
+                <button class="send" id="sendBtn">ارسال</button>
+                <input id="messageInput" type="text" placeholder="پیام بنویسید..." />
+                <button class="emoji-btn" id="emojiBtn">😀</button>
+            </div>
+
+            <!-- Emoji panel -->
+            <div class="emoji-panel" id="emojiPanel">
+                <span>😀</span><span>😂</span><span>😍</span><span>🔥</span><span>❤️</span>
+                <span>👍</span><span>🙏</span><span>😎</span><span>🤝</span><span>😅</span>
+            </div>
+
+            <!-- Info drawer (desktop) -->
+            <div class="info-drawer" id="infoDrawer">
+                <h3>اطلاعات گفتگو</h3>
+                <div class="info-box">نام گفتگو: <span id="infoName">گروه برنامه‌نویسان</span></div>
+                <div class="info-box">اعضا: 42 نفر</div>
+                <div class="info-box">نوع: گروه</div>
+                <div class="info-box">وضعیت: فعال</div>
+                <button class="close-info" id="closeInfo">بستن</button>
+            </div>
+        </div>
+
+        <!-- Info Screen (mobile) -->
+        <div class="panel info-screen" id="infoScreen">
+            <div class="glow"></div>
+            <div class="header">
+                <button class="back-info" id="infoBackBtn">→</button>
+                <h3>اطلاعات گفتگو</h3>
+            </div>
+            <div class="info-box">نام گفتگو: <span id="infoNameMobile">گروه برنامه‌نویسان</span></div>
+            <div class="info-box">اعضا: 42 نفر</div>
+            <div class="info-box">نوع: گروه</div>
+            <div class="info-box">وضعیت: فعال</div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3>ایجاد گروه / پی‌وی</h3>
+            <input type="text" placeholder="نام گروه یا نام کاربری..." />
+            <button>ایجاد</button>
+        </div>
+    </div>
+
+    <script>
+        // --- ۱. تنظیمات اولیه و استخراج اطلاعات از توکن ---
+        const token = localStorage.getItem('access_token');
+        let myUserId = null;
+
+        if (!token) {
+            console.error("%c ❌ خطای احراز هویت: توکن در LocalStorage یافت نشد!", "color: red; font-weight: bold;");
+            alert("لطفاً ابتدا وارد حساب کاربری خود شوید.");
+        } else {
+            // استخراج ID کاربر از JWT (بخش میانی توکن)
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const payload = JSON.parse(window.atob(base64));
+                myUserId = payload.sub || payload.id;
+                console.log("%c 👤 کاربر شناسایی شد. ID شما:", "color: blue;", myUserId);
+            } catch (e) {
+                console.error("❌ خطا در دیکد کردن توکن:", e);
+            }
+        }
+
+        // --- ۲. اتصال به سوکت ---
+        const socket = io('http://localhost:3000', {
+            extraHeaders: { Authorization: `Bearer ${token}` },
+            reconnectionAttempts: 5,
+            timeout: 10000
+        });
+
+        // --- ۳. مانیتورینگ اتصال (Debugging) ---
+        socket.on('connect', () => {
+            console.log("%c ✅ اتصال با موفقیت برقرار شد!", "color: green; font-weight: bold;");
+            console.log("Socket ID:", socket.id);
+        });
+
+        socket.on('connect_error', (err) => {
+            console.error("%c ❌ خطای اتصال به سوکت:", "color: red; font-weight: bold;");
+            console.table({
+                message: err.message,
+                description: "احتمالاً CORS یا اشتباه بودن توکن"
+            });
+        });
+
+        socket.on('disconnect', (reason) => {
+            console.warn("⚠️ اتصال قطع شد. دلیل:", reason);
+        });
+
+        // --- ۴. المان‌های DOM ---
+        const appRoot = document.getElementById("appRoot");
+        const messagesContainer = document.getElementById("messages");
+        const messageInput = document.getElementById("messageInput");
+        const sendBtn = document.getElementById("sendBtn");
+        const chatList = document.getElementById("chatList");
+        const chatTitle = document.getElementById("chatTitle");
+        const chatUsername = document.getElementById("chatUsername");
+
+        let currentRoomId = null;
+
+        // --- ۵. دریافت لیست اتاق‌ها از بک‌اِند ---
+        async function loadMyRooms() {
+            console.log("📡 در حال دریافت لیست اتاق‌ها...");
+            try {
+                const response = await fetch('http://localhost:3000/room-users/user-room', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const result = await response.json(); // کل پاسخ شامل statusCode و data
+
+                // چون بک‌اِند شما داده‌ها را در result.data می‌فرستد:
+                const rooms = result.data;
+
+                if (!rooms || !Array.isArray(rooms)) {
+                    console.error("❌ فرمت داده‌های دریافتی صحیح نیست:", result);
+                    return;
+                }
+
+                console.log("📂 اتاق‌های دریافت شده:", rooms);
+
+                chatList.innerHTML = '';
+                rooms.forEach(room => {
+                    const item = document.createElement('div');
+                    item.className = 'chat-item';
+
+                    // هندل کردن حالتی که نام اتاق null است (مثلاً در چت‌های خصوصی)
+                    const displayName = room.name || "چت خصوصی";
+                    const avatarLetter = displayName.substring(0, 2).toUpperCase();
+
+                    item.innerHTML = `
+                <div class="avatar">${avatarLetter}</div>
+                <div class="chat-meta">
+                    <div class="chat-name">${displayName}</div>
+                    <div class="chat-last">${room.type === 0 ? 'کانال عمومی' : 'گروه/چت'}</div>
+                </div>
+            `;
+                    item.onclick = () => selectRoom(room.id, displayName);
+                    chatList.appendChild(item);
+                });
+            } catch (err) {
+                console.error("%c ❌ خطا در ارتباط با سرور:", "color: orange;", err.message);
+            }
+        }
+
+
+        // --- ۶. انتخاب اتاق و بارگذاری پیام‌ها ---
+        async function selectRoom(roomId, roomName) {
+            console.log(`🔌 در حال اتصال به اتاق: ${roomName}`);
+            currentRoomId = roomId;
+            chatTitle.textContent = roomName;
+
+            // ۱. اطلاع به سرور سوکت برای Join شدن
+            socket.emit('joinRoom', { roomId });
+
+            if (window.innerWidth <= 900) appRoot.classList.add("mobile-chat-open");
+
+            try {
+                // ۲. فراخوانی API طبق ساختار شما (استفاده از Query String)
+                const response = await fetch(`http://localhost:3000/message?roomId=${roomId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                // ۳. پاک کردن پیام‌های قبلی از صفحه
+                messagesContainer.innerHTML = '';
+
+                // ۴. پیمایش روی دیتا (چون دیتای شما در result.data قرار دارد)
+                if (result.data && Array.isArray(result.data)) {
+                    result.data.forEach(msg => {
+                        // تشخیص اینکه پیام مال من است یا دیگران
+                        // نکته: باید آیدی خودتان (currentUser.id) را داشته باشید
+                        appendMessage(msg);
+                    });
+
+                    // اسکرول به پایین‌ترین پیام
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+
+            } catch (err) {
+                console.error("❌ خطا در دریافت پیام‌ها:", err);
+            }
+        }
+
+
+        // --- ۷. ارسال پیام ---
+        sendBtn.addEventListener("click", () => {
+            const text = messageInput.value.trim();
+            if (!text) return;
+            if (!currentRoomId) {
+                console.warn("⚠️ لطفا ابتدا یک اتاق انتخاب کنید.");
+                return;
+            }
+
+            console.log("📤 در حال ارسال پیام:", text);
+            socket.emit('sendMessage', {
+                roomId: currentRoomId,
+                content: text
+            });
+
+            messageInput.value = "";
+        });
+
+        // --- ۸. دریافت پیام‌های جدید ---
+        socket.on('newMessage', (message) => {
+            console.log("📩 پیام جدید دریافت شد:", message);
+            if (message.roomId === currentRoomId) {
+                appendMessage(message);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+        });
+
+        // --- ۹. تابع کمکی نمایش پیام ---
+        function appendMessage(msg) {
+            const isMe = String(msg.user?.id) === String(myUserId);
+            const div = document.createElement("div");
+            div.className = `msg ${isMe ? 'me' : 'other'}`;
+
+            const time = msg.createdAt ? new Date(msg.createdAt).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }) : 'الان';
+
+            div.innerHTML = `
+            ${msg.content}
+            <span class="msg-time">${time}</span>
+        `;
+            messagesContainer.appendChild(div);
+        }
+
+        // --- ۱۰. سایر تنظیمات UI (ایموجی و مودال) ---
+        document.getElementById("emojiBtn").onclick = () => document.getElementById("emojiPanel").classList.toggle("open");
+        document.getElementById("backBtn").onclick = () => appRoot.classList.remove("mobile-chat-open");
+        document.getElementById("addBtn").onclick = () => document.getElementById("modal").classList.add("open");
+        window.onclick = (e) => { if (e.target.id === 'modal') e.target.classList.remove("open"); };
+
+        // اجرای اولیه
+        loadMyRooms();
+    </script>
+
+</body>
+
+</html>
